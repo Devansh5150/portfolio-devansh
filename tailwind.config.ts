@@ -21,8 +21,15 @@ export default {
 		extend: {
 			fontFamily: {
 				sans: ['Inter', 'system-ui', 'sans-serif'],
+				serif: ['"Instrument Serif"', 'Georgia', 'serif'],
 			},
 			colors: {
+				ground: 'var(--s-ground)',
+				fg: 'var(--s-fg)',
+				soft: 'var(--s-soft)',
+				line: 'var(--s-line)',
+				web: 'var(--s-fg)',
+				ml: 'var(--s-ml)',
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

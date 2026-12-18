@@ -19,21 +19,13 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-900 text-white">
-      <div className="text-center px-6">
-        <p className="text-8xl font-black mb-6 text-cyan-400">404</p>
-        <h1 className="text-3xl font-bold mb-4">Page Not Found</h1>
-        <p className="text-gray-400 mb-8 max-w-sm mx-auto">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 px-8 py-3 bg-white text-black font-semibold rounded-xl hover:bg-neutral-200 transition-colors"
-        >
-          ← Back to Portfolio
-        </Link>
-      </div>
-    </div>
+    <main className="shell flex min-h-screen flex-col items-start justify-center">
+      <h1 className="display text-4xl text-fg sm:text-6xl">This page doesn't exist</h1>
+      <p className="mt-5 max-w-[50ch] text-lg text-soft">
+        It may have moved, or the link may be wrong. Everything is linked from the home page.
+      </p>
+      <Link to="/" className="btn btn-primary mt-9">Go to the home page</Link>
+    </main>
   );
 };
 

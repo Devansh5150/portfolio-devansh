@@ -1,5 +1,4 @@
-import { ArrowLeft, Award, Trophy, Star, Calendar } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
 import { useSEO } from '../hooks/useSEO';
 
 const Achievements = () => {
@@ -15,26 +14,22 @@ const Achievements = () => {
     title: "AI Innovation Award",
     description: "Recognition for developing an innovative AI-powered solution",
     date: "2024",
-    category: "Innovation",
-    icon: <Trophy className="w-8 h-8" />
+    category: "Innovation"
   }, {
     title: "Best Student Project",
     description: "Outstanding project in Computer Science Engineering",
     date: "2024",
-    category: "Academic",
-    icon: <Award className="w-8 h-8" />
+    category: "Academic"
   }, {
     title: "Poetry Competition Winner",
     description: "First place in inter-college poetry competition",
     date: "2023",
-    category: "Creative",
-    icon: <Star className="w-8 h-8" />
+    category: "Creative"
   }, {
     title: "Hackathon Finalist",
     description: "Top 10 finish in national level hackathon",
     date: "2023",
-    category: "Technology",
-    icon: <Trophy className="w-8 h-8" />
+    category: "Technology"
   }];
   const certificates = [{
     name: "Python Programming Certification",
@@ -58,106 +53,35 @@ const Achievements = () => {
     level: "Beginner"
   }];
   return (
-    <main className="min-h-screen bg-black text-white relative py-20 px-4 overflow-hidden" aria-label="Achievements and Certifications">
-      {/* Background Grid Pattern */}
-      <div
-        className="fixed inset-0 pointer-events-none -z-10"
-        style={{
-          backgroundImage: `
-            linear-gradient(to right, rgba(120, 120, 120, 0.2) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(120, 120, 120, 0.2) 1px, transparent 1px)
-          `,
-          backgroundSize: '56px 56px',
-        }}
-        aria-hidden="true"
-      />
+    <main className="scene-pink min-h-screen">
+      <div className="shell py-16">
+      <Link to="/" className="text-link">Back to portfolio</Link>
+      <h1 className="display mt-12 text-4xl text-fg sm:text-6xl">Awards and certifications</h1>
 
-      <div className="max-w-6xl mx-auto relative z-10">
-        {/* Header */}
-        <div className="mb-12">
-          <Button variant="ghost" onClick={() => window.history.back()} className="mb-6 text-white hover:text-gray-300 hover:bg-white/10 border border-white/20 rounded-lg backdrop-blur-sm transition-all">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Portfolio
-          </Button>
-          
-          <div className="text-center">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 text-white tracking-tight">
-              ACHIEVEMENTS
-            </h1>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto font-light">
-              A showcase of my accomplishments, certifications, and recognition in technology and creative fields
-            </p>
-          </div>
-        </div>
+      <h2 className="display mt-16 text-2xl text-fg sm:text-3xl">Awards</h2>
+      <div className="mt-8 grid gap-8 md:grid-cols-2">
+        {achievements.map((achievement) => (
+          <article key={achievement.title} className="card">
+            <h3 className="text-xl font-bold text-fg">{achievement.title}</h3>
+            <p className="mt-1 text-soft">{achievement.category}, {achievement.date}</p>
+            <p className="mt-3 max-w-[60ch] leading-relaxed text-soft">{achievement.description}</p>
+          </article>
+        ))}
+      </div>
 
-        {/* Achievements Grid */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold mb-8 text-white flex items-center gap-2">
-            <Trophy className="w-8 h-8 text-white" />
-            Awards & Recognition
-          </h2>
-          
-          <div className="grid md:grid-cols-2 gap-6">
-            {achievements.map((achievement, index) => (
-              <div key={index} className="bg-black/60 p-6 rounded-xl border border-white/15 hover:border-red-500/80 hover:shadow-[0_0_25px_rgba(239,68,68,0.4)] transition-all duration-300 group hover:scale-[1.02] backdrop-blur-md">
-                <div className="flex items-start gap-4">
-                  <div className="text-white transition-colors">
-                    {achievement.icon}
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="px-2.5 py-1 bg-white/10 text-white border border-white/20 text-xs rounded-full font-medium">
-                        {achievement.category}
-                      </span>
-                      <div className="flex items-center text-gray-400 text-sm">
-                        <Calendar className="w-4 h-4 mr-1 text-gray-300" />
-                        {achievement.date}
-                      </div>
-                    </div>
-                    <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-gray-200 transition-colors">
-                      {achievement.title}
-                    </h3>
-                    <p className="text-gray-400 group-hover:text-gray-300 transition-colors text-sm leading-relaxed">
-                      {achievement.description}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Certificates */}
-        <div>
-          <h2 className="text-3xl font-bold mb-8 text-white flex items-center gap-2">
-            <Award className="w-8 h-8 text-white" />
-            Certifications
-          </h2>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {certificates.map((cert, index) => (
-              <div key={index} className="bg-black/60 p-6 rounded-xl border border-white/15 hover:border-red-500/80 hover:shadow-[0_0_25px_rgba(239,68,68,0.4)] transition-all duration-300 group hover:scale-[1.02] backdrop-blur-md">
-                <div className="mb-4">
-                  <span className="px-2.5 py-1 text-xs rounded-full bg-white/10 text-white border border-white/20 font-medium">
-                    {cert.level}
-                  </span>
-                </div>
-                <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-gray-200 transition-colors">
-                  {cert.name}
-                </h3>
-                <p className="text-gray-400 mb-2 group-hover:text-gray-300 transition-colors font-light text-sm">
-                  {cert.issuer}
-                </p>
-                <div className="flex items-center text-gray-500 text-sm">
-                  <Calendar className="w-4 h-4 mr-1 text-gray-400" />
-                  {cert.year}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+      <h2 className="display mt-20 text-2xl text-fg sm:text-3xl">Certifications</h2>
+      <div className="mt-8 grid gap-8 md:grid-cols-2">
+        {certificates.map((cert) => (
+          <article key={cert.name} className="card">
+            <h3 className="text-xl font-bold text-fg">{cert.name}</h3>
+            <p className="mt-1 text-soft">{cert.issuer}, {cert.year}</p>
+            <p className="mt-1 text-soft">{cert.level} level</p>
+          </article>
+        ))}
+      </div>
       </div>
     </main>
   );
 };
+
 export default Achievements;

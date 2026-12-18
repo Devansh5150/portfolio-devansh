@@ -4,14 +4,14 @@
 
 @layer base {
   :root {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 100%;
+    --background: 54 36% 95%;
+    --foreground: 0 0% 4%;
 
-    --card: 0 0% 0%;
-    --card-foreground: 0 0% 100%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
 
-    --popover: 0 0% 0%;
-    --popover-foreground: 0 0% 100%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
 
     --primary: 222.2 47.4% 11.2%;
     --primary-foreground: 210 40% 98%;
@@ -28,9 +28,9 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
+    --border: 0 0% 4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --ring: 0 0% 4%;
 
     --radius: 0.5rem;
 
@@ -105,4 +105,282 @@
 @keyframes musicBar {
   0% { height: 20%; }
   100% { height: 100%; }
+}
+/*
+ * Neo-brutalist scenes: flat colour, thick black borders, hard shadows.
+ * Each scene sets the same variables, so components work in any of them.
+ * Red (--s-ml) always marks AI/ML.
+ */
+@layer components {
+  :root,
+  .scene-paper {
+    --s-ground: #f6f5ec;
+    --s-fg: #0a0a0a;
+    --s-soft: #3d3d36;
+    --s-line: #cfcdbd;
+    --s-ml: #ff4a2e;
+  }
+
+  .scene-yellow {
+    --s-ground: #ffdf1f;
+    --s-fg: #0a0a0a;
+    --s-soft: #26261f;
+    --s-line: #c9ad00;
+    --s-ml: #ff4a2e;
+  }
+
+  .scene-blue {
+    --s-ground: #7ba4ff;
+    --s-fg: #0a0a0a;
+    --s-soft: #121a2e;
+    --s-line: #4773d6;
+    --s-ml: #ff4a2e;
+  }
+
+  .scene-lime {
+    --s-ground: #b5d413;
+    --s-fg: #0a0a0a;
+    --s-soft: #26261f;
+    --s-line: #86a000;
+    --s-ml: #ff4a2e;
+  }
+
+  .scene-pink {
+    --s-ground: #ff9fd0;
+    --s-fg: #0a0a0a;
+    --s-soft: #2e1220;
+    --s-line: #d9669f;
+    --s-ml: #ff4a2e;
+  }
+
+  .scene-red {
+    --s-ground: #ff5a3c;
+    --s-fg: #0a0a0a;
+    --s-soft: #250500;
+    --s-line: #c22b12;
+    --s-ml: #ffffff;
+  }
+
+  .scene-dark {
+    --s-ground: #060607;
+    --s-fg: #ffffff;
+    --s-soft: #b6b6bb;
+    --s-line: #3b3b41;
+    --s-ml: #ff4a2e;
+  }
+
+  /* A white card; also used for the stage around demos. */
+  .card,
+  .selection {
+    --s-ground: #ffffff;
+    --s-fg: #0a0a0a;
+    --s-soft: #3d3d36;
+    --s-line: #d8d6ca;
+    --s-ml: #ff4a2e;
+    background: #ffffff;
+    color: #0a0a0a;
+    border: 4px solid #0a0a0a;
+    box-shadow: 8px 8px 0 #0a0a0a;
+  }
+
+  .card {
+    @apply p-6 sm:p-7;
+  }
+
+  [class*='scene-'] {
+    background-color: var(--s-ground);
+    color: var(--s-fg);
+  }
+
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .display {
+    font-weight: 900;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .section-title {
+    @apply display text-4xl text-fg sm:text-5xl lg:text-6xl;
+  }
+
+  .serif {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .scene-dark .glow {
+    text-shadow: 0 0 0.22em rgb(255 255 255 / 0.4);
+  }
+
+  .echo {
+    color: transparent;
+    -webkit-text-stroke: clamp(0.5px, 0.009em, 1.5px) var(--s-fg);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .particle-text[data-live] [data-line] {
+    opacity: 0;
+  }
+
+  /* Square handles on the corners, like a selected layer in an editor. */
+
+  .selection::before {
+    --h: 14px;
+    content: '';
+    position: absolute;
+    inset: calc(var(--h) / -2 - 2px);
+    pointer-events: none;
+    background:
+      linear-gradient(var(--s-ml) 0 0) 0 0 / var(--h) var(--h),
+      linear-gradient(var(--s-ml) 0 0) 100% 0 / var(--h) var(--h),
+      linear-gradient(var(--s-ml) 0 0) 0 100% / var(--h) var(--h),
+      linear-gradient(var(--s-ml) 0 0) 100% 100% / var(--h) var(--h);
+    background-repeat: no-repeat;
+  }
+
+  .marker {
+    background: linear-gradient(#ece42c 0 0) 0 60% / 0% 92% no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0 0.12em;
+    margin: 0 -0.12em;
+    transition: background-size 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .marker-on {
+    background-size: 100% 92%;
+  }
+
+  .fold {
+    @apply flex cursor-pointer list-none items-center justify-between gap-6;
+  }
+
+  .fold::-webkit-details-marker {
+    display: none;
+  }
+
+  .fold::after {
+    content: '+';
+    @apply text-4xl font-light leading-none tracking-normal sm:text-6xl;
+    transition: transform 0.25s;
+  }
+
+  details[open] > .fold::after {
+    transform: rotate(45deg);
+  }
+
+  .pop-in {
+    animation: pop-in 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+
+  .hop {
+    animation: hop 0.55s cubic-bezier(0.3, 0, 0.5, 1);
+  }
+
+  /* "Do not press this": everything is knocked crooked until it is pressed again. */
+  main :is(h2, h3, .card, .btn, .selection, summary, ol > li, dl > div, img) {
+    transition: rotate 0.5s cubic-bezier(0.3, 1.8, 0.5, 1), translate 0.5s, transform 0.1s, box-shadow 0.1s;
+  }
+
+  .chaos :is(h2, .card:nth-child(odd), ol > li:nth-child(3n), dl > div:nth-child(odd)) {
+    rotate: -4deg;
+    translate: -6px 8px;
+  }
+
+  .chaos :is(h3, .card:nth-child(even), .selection, img, ol > li:nth-child(3n + 1), dl > div:nth-child(even)) {
+    rotate: 3deg;
+    translate: 6px -4px;
+  }
+
+  .chaos :is(summary, ol > li:nth-child(3n + 2)) {
+    rotate: 1.5deg;
+  }
+
+  .chaos .btn-primary {
+    rotate: -7deg;
+  }
+
+  .cut-in {
+    opacity: 0;
+    animation: cut-in 1ms forwards;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 text-lg font-bold;
+    color: #0a0a0a;
+    border: 3px solid #0a0a0a;
+    box-shadow: 5px 5px 0 #0a0a0a;
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+
+  .btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 #0a0a0a;
+  }
+
+  .btn:active {
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 0 #0a0a0a;
+  }
+
+  .btn-primary {
+    background: #ff5a3c;
+  }
+
+  .btn-secondary {
+    background: #ffffff;
+  }
+
+  .text-link {
+    @apply font-semibold text-fg underline decoration-fg decoration-[3px] underline-offset-4 hover:bg-fg hover:text-ground;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes hop {
+  40% {
+    transform: translateY(-34px) rotate(-12deg);
+  }
+  70% {
+    transform: translateY(0) scaleY(0.85);
+  }
+}
+
+@keyframes cut-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@layer base {
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,334 +1,170 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Button } from './ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog';
-import { Badge } from './ui/badge';
-import { ExternalLink, Github, Code, Award, Zap, ChevronDown, ChevronUp } from 'lucide-react';
-import { primaryProjects, secondaryProjects } from '../data/projects';
+import { useState, type ReactNode } from 'react';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog';
+import Pipeline from './Pipeline';
+import ParticleText from './ParticleText';
+import RetrievalDemo from './demos/RetrievalDemo';
+import DispatchDemo from './demos/DispatchDemo';
+import MoodDemo from './demos/MoodDemo';
+import { GITHUB_URL } from '../data/links';
+import { primaryProjects, secondaryProjects, type Project } from '../data/projects';
+
+const SCENES = ['scene-paper', 'scene-blue', 'scene-lime', 'scene-pink'];
+
+const Stage = ({ children }: { children: ReactNode }) => (
+  <div className="selection relative">
+    <div className="h-[30rem] sm:h-[34rem]">{children}</div>
+  </div>
+);
+
+const DEMOS: Record<string, ReactNode> = {
+  Tatvam: <Stage><RetrievalDemo /></Stage>,
+  Torq: <Stage><DispatchDemo /></Stage>,
+  Minto: (
+    <div className="py-6 text-center text-white">
+      <ParticleText>
+        <p className="text-[length:min(58vw,38rem)] font-black leading-[0.8] tracking-[-0.06em]">
+          <span data-line className="inline-block">48</span>
+        </p>
+      </ParticleText>
+      <p className="serif mt-10 text-4xl text-fg sm:text-6xl">hours, start to finish</p>
+    </div>
+  ),
+  'Mood-Based Spotify Player': <Stage><MoodDemo /></Stage>,
+};
+
+const splitTitle = (title: string) => {
+  const [name, ...rest] = title.split(' - ');
+  return { name, tagline: rest.join(' - ') };
+};
+
+const List = ({ title, items }: { title: string; items: string[] }) => (
+  <div>
+    <h3 className="text-lg font-bold text-fg">{title}</h3>
+    <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-soft marker:text-web">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  </div>
+);
 
 const Projects = () => {
-  const [selectedProject, setSelectedProject] = useState<number | null>(null);
-  const [showArchitecture, setShowArchitecture] = useState(false);
-
-  const getCategoryColor = () => 'text-gray-400';
-  const getCategoryHoverColor = () => 'group-hover:text-gray-200';
+  const [selected, setSelected] = useState<Project | null>(null);
 
   return (
-    <div className="min-h-screen py-24 px-4">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <span className="text-white/70 text-sm font-semibold tracking-wide uppercase">Portfolio</span>
-          <h2 className="text-4xl md:text-5xl font-extrabold mt-4 mb-6 text-white">What I've Built</h2>
-          <p className="text-gray-300 text-lg max-w-3xl mx-auto">
-            End-to-end products - from architecture to deployment. Click any project for the full case study.
-          </p>
-        </div>
-
-        {/* Primary Projects */}
-        <div className="grid md:grid-cols-2 gap-10 mb-12">
-          {primaryProjects.map((project, index) => (
-            <motion.div
-              key={index}
-              className="group bg-black/60 rounded-xl border border-white/15 hover:border-red-500/80 hover:shadow-[0_0_25px_rgba(239,68,68,0.4)] transition-all duration-300 overflow-hidden cursor-pointer"
-              whileHover={{ scale: 1.02, y: -5 }}
-              onClick={() => { setSelectedProject(index); setShowArchitecture(false); }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-            >
-              <div className="p-6 md:p-8">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="text-4xl" aria-hidden="true">{project.image}</div>
-                  <Badge variant="outline" className="text-xs border-white/20 text-gray-300">
-                    {project.timeline}
-                  </Badge>
-                </div>
-
-                <div className="mb-4">
-                  <span className="text-xs font-medium uppercase tracking-wide text-gray-400">
-                    {project.category}
-                  </span>
-                  <h3 className="text-xl font-bold text-white mt-1 mb-3 transition-colors group-hover:text-gray-200">
-                    {project.title}
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed mb-4">
-                    {project.description}
+    <>
+      {primaryProjects.map((project, index) => {
+        const { name, tagline } = splitTitle(project.title);
+        return (
+          <div key={project.title} className={SCENES[index % SCENES.length]}>
+            <div className="shell py-20 lg:py-28">
+              {index === 0 && (
+                <div className="mb-20">
+                  <h2 className="section-title">What I've built</h2>
+                  <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-soft">
+                    Go ahead, play with them. They're small simulations, not the real products. Each one ends with how the real system works, and the{' '}
+                    <span className="border-2 border-fg bg-ml px-1.5 font-bold text-fg">red steps</span> are the AI/ML.
                   </p>
                 </div>
-
-                {/* Problem / Role / Impact bullets */}
-                <div className="space-y-2 mb-6 text-sm">
-                  <div className="flex items-start gap-2 text-gray-300">
-                    <span className="text-white font-semibold text-xs mt-0.5 flex-shrink-0 w-16 uppercase tracking-wider opacity-70">Problem</span>
-                    <span>{project.bullets.problem}</span>
+              )}
+              <article>
+                <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+                  <div>
+                    <h3 className="display text-6xl text-fg sm:text-8xl">{name}</h3>
+                    {tagline && <p className="serif mt-3 text-3xl text-fg sm:text-4xl">{tagline}</p>}
                   </div>
-                  <div className="flex items-start gap-2 text-gray-300">
-                    <span className="text-white font-semibold text-xs mt-0.5 flex-shrink-0 w-16 uppercase tracking-wider opacity-70">My role</span>
-                    <span>{project.bullets.role}</span>
-                  </div>
-                  <div className="flex items-start gap-2 text-gray-300">
-                    <span className="text-white font-semibold text-xs mt-0.5 flex-shrink-0 w-16 uppercase tracking-wider opacity-70">Impact</span>
-                    <span>{project.bullets.impact}</span>
-                  </div>
+                  <p className="text-lg font-semibold text-fg">
+                    <span className="text-5xl font-black tracking-[-0.05em]">{project.stat.value}</span> {project.stat.label}
+                  </p>
                 </div>
-
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tech.map((tech, techIndex) => (
-                    <span
-                      key={techIndex}
-                      className="px-3 py-1 text-xs rounded-full border border-white/30 text-white hover:bg-white hover:text-black transition"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                <div className="mt-10">{DEMOS[name]}</div>
+                <div className="mt-12">
+                  <Pipeline flow={project.architectureFlow} mlSteps={project.mlSteps} />
                 </div>
-
-                <div className="flex gap-3">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="border-white text-white hover:bg-white hover:text-black flex-1 transition-all duration-300"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedProject(index);
-                      setShowArchitecture(false);
-                    }}
-                    aria-label={`View case study for ${project.title}`}
+                <div className="mt-12 flex flex-wrap gap-4">
+                  {project.demo !== '#' && (
+                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                      Try the real {name}
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setSelected(project)}
+                    className={`btn ${project.demo === '#' ? 'btn-primary' : 'btn-secondary'}`}
                   >
-                    <Code className="w-4 h-4 mr-2" aria-hidden="true" />
-                    View Case Study
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="border-white/30 text-white hover:bg-white hover:text-black transition-all duration-300"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      window.open(project.github, '_blank', 'noopener,noreferrer');
-                    }}
-                    aria-label={`View source code for ${project.title} on GitHub`}
-                  >
-                    <Github className="w-4 h-4" aria-hidden="true" />
-                  </Button>
+                    Read the {name} case study
+                  </button>
                 </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+              </article>
+            </div>
+          </div>
+        );
+      })}
 
-        {/* Secondary Projects */}
-        <div className="mb-12">
-          <h3 className="text-xl font-bold text-white mb-6 text-center">More Projects</h3>
-          <div className="grid md:grid-cols-2 gap-6">
-            {secondaryProjects.map((project, index) => (
-              <motion.div
-                key={index}
-                className="p-6 bg-black/60 rounded-xl border border-white/15 hover:border-white/30 transition-all duration-300"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 + index * 0.1 }}
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="text-2xl" aria-hidden="true">{project.image}</span>
-                  <h4 className="text-lg font-bold text-white">{project.title}</h4>
-                </div>
-                <p className="text-gray-400 text-sm mb-3">{project.description}</p>
-                <p className="text-green-400 text-sm font-semibold mb-3">{project.impact}</p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tech.map((tech, i) => (
-                    <span key={i} className="px-2 py-1 text-xs rounded-full border border-white/20 text-gray-300">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="border-white/30 text-white hover:bg-white hover:text-black transition-all duration-300"
-                  onClick={() => window.open(project.github, '_blank', 'noopener,noreferrer')}
-                  aria-label={`View code for ${project.title} on GitHub`}
-                >
-                  <Github className="w-4 h-4 mr-2" aria-hidden="true" />
-                  View Code
-                </Button>
-              </motion.div>
+      <div className="scene-paper">
+        <div className="shell py-24">
+          <h3 className="display text-4xl text-fg sm:text-5xl">Also built</h3>
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
+            {secondaryProjects.map((project) => (
+              <article key={project.title} className="card">
+                <h4 className="text-xl font-bold text-fg">{splitTitle(project.title).name}</h4>
+                <p className="mt-2 max-w-[60ch] leading-relaxed text-soft">{project.description}</p>
+                <p className="mt-2 max-w-[60ch] leading-relaxed text-fg">{project.impact}.</p>
+                <p className="mt-2 text-sm text-soft">{project.tech.join(', ')}</p>
+              </article>
             ))}
           </div>
-        </div>
-
-        <div className="text-center">
-          <Button
-            size="lg"
-            className="bg-gradient-to-r from-fuchsia-500 to-cyan-500 hover:from-fuchsia-600 hover:to-cyan-600 text-black font-semibold px-8 py-3 transition-all duration-300 transform hover:scale-105 w-full sm:w-auto"
-            onClick={() => window.open('https://github.com/Devansh5150', '_blank', 'noopener,noreferrer')}
-            aria-label="View all projects on GitHub"
-          >
-            <Github className="w-5 h-5 mr-2" aria-hidden="true" />
-            View All on GitHub
-          </Button>
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondary mt-12">
+            See my code on GitHub
+          </a>
         </div>
       </div>
 
-      {/* Project Detail Modal - Case Study View */}
-      <AnimatePresence>
-        {selectedProject !== null && (
-          <Dialog open={selectedProject !== null} onOpenChange={() => setSelectedProject(null)}>
-            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-slate-900 border-slate-700">
-              <DialogHeader>
-                <DialogTitle className="text-2xl font-bold text-white flex items-center gap-3">
-                  <span className="text-3xl" aria-hidden="true">{primaryProjects[selectedProject].image}</span>
-                  {primaryProjects[selectedProject].title}
-                </DialogTitle>
-              </DialogHeader>
-
-              <div className="space-y-6">
-                {/* Problem Statement */}
-                <div>
-                  <h3 className="text-lg font-semibold text-red-400 mb-2">Problem Statement</h3>
-                  <p className="text-gray-300 leading-relaxed">{primaryProjects[selectedProject].problemStatement}</p>
-                </div>
-
-                {/* Project Overview */}
-                <div>
-                  <h3 className="text-lg font-semibold text-cyan-400 mb-2">Project Overview</h3>
-                  <p className="text-gray-300 leading-relaxed">{primaryProjects[selectedProject].detailedDescription}</p>
-                </div>
-
-                {/* System Architecture - Expandable */}
-                <div>
-                  <button
-                    onClick={() => setShowArchitecture(!showArchitecture)}
-                    className="w-full flex items-center justify-between p-4 bg-slate-800/50 rounded-lg border border-white/10 hover:border-white/30 transition-all duration-300"
-                    aria-expanded={showArchitecture}
-                    aria-controls="architecture-details"
-                  >
-                    <h3 className="text-lg font-semibold text-blue-400">System Architecture</h3>
-                    {showArchitecture ? <ChevronUp className="w-5 h-5 text-gray-400" aria-hidden="true" /> : <ChevronDown className="w-5 h-5 text-gray-400" aria-hidden="true" />}
-                  </button>
-                  <AnimatePresence>
-                    {showArchitecture && (
-                      <motion.div
-                        id="architecture-details"
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="mt-3 p-4 bg-slate-800/30 rounded-lg border border-white/10 space-y-4">
-                          <div>
-                            <h4 className="text-sm font-semibold text-white mb-2">Architecture Flow</h4>
-                            <p className="text-cyan-300 font-mono text-sm leading-relaxed">{primaryProjects[selectedProject].architectureFlow}</p>
-                          </div>
-                          <div>
-                            <h4 className="text-sm font-semibold text-white mb-2">Architecture Details</h4>
-                            <div className="space-y-2">
-                              {primaryProjects[selectedProject].architectureDetails.map((detail, index) => (
-                                <div key={index} className="flex items-start gap-2 text-gray-300 text-sm">
-                                  <span className="w-1.5 h-1.5 mt-1.5 bg-blue-400 rounded-full flex-shrink-0" aria-hidden="true"></span>
-                                  {detail}
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-
-                {/* Key Features */}
-                <div>
-                  <h3 className="text-lg font-semibold text-purple-400 mb-3">Key Features</h3>
-                  <div className="grid md:grid-cols-2 gap-2">
-                    {primaryProjects[selectedProject].features.map((feature, index) => (
-                      <div key={index} className="flex items-center gap-2 text-gray-300">
-                        <Zap className="w-4 h-4 text-yellow-400 flex-shrink-0" aria-hidden="true" />
-                        {feature}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Tech Stack */}
-                <div>
-                  <h3 className="text-lg font-semibold text-cyan-400 mb-3">Technology Stack</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {primaryProjects[selectedProject].tech.map((tech, index) => (
-                      <Badge key={index} variant="outline" className="text-cyan-400 border-cyan-500/30">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Challenges */}
-                <div>
-                  <h3 className="text-lg font-semibold text-orange-400 mb-3">Challenges Faced</h3>
-                  <div className="space-y-2">
-                    {primaryProjects[selectedProject].challenges.map((challenge, index) => (
-                      <div key={index} className="p-3 bg-slate-800/50 rounded-lg">
-                        <p className="text-gray-300">{challenge}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Project Details */}
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <h3 className="text-lg font-semibold text-blue-400 mb-2">Project Details</h3>
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Timeline:</span>
-                        <span className="text-white">{primaryProjects[selectedProject].timeline}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-400">Team:</span>
-                        <span className="text-white">{primaryProjects[selectedProject].team}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-lg font-semibold text-purple-400 mb-2">Awards & Recognition</h3>
-                    <div className="space-y-1">
-                      {primaryProjects[selectedProject].awards.map((award, index) => (
-                        <div key={index} className="flex items-center gap-2 text-sm">
-                          <Award className="w-4 h-4 text-yellow-400" aria-hidden="true" />
-                          <span className="text-gray-300">{award}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="flex gap-4 pt-4">
-                  <Button
-                    onClick={() => window.open(primaryProjects[selectedProject].github, '_blank', 'noopener,noreferrer')}
-                    className="flex-1 bg-slate-800 hover:bg-slate-700 text-white border border-slate-600"
-                    aria-label="View code on GitHub"
-                  >
-                    <Github className="w-4 h-4 mr-2" aria-hidden="true" />
-                    View Code
-                  </Button>
-                  {primaryProjects[selectedProject].demo !== '#' && (
-                    <Button
-                      onClick={() => window.open(primaryProjects[selectedProject].demo, '_blank', 'noopener,noreferrer')}
-                      className="flex-1 bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-black"
-                      aria-label="View live demo"
-                    >
-                      <ExternalLink className="w-4 h-4 mr-2" aria-hidden="true" />
-                      Live Demo
-                    </Button>
-                  )}
-                </div>
+      <Dialog open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
+        {selected && (
+          <DialogContent data-lenis-prevent className="max-h-[90vh] max-w-3xl overflow-y-auto border-4 border-[#0a0a0a] bg-white p-6 text-fg sm:p-10">
+            <DialogHeader className="text-left">
+              <DialogTitle className="display text-3xl text-fg">{splitTitle(selected.title).name}</DialogTitle>
+              <DialogDescription className="text-base text-soft">
+                {selected.category}. {selected.team}, {selected.timeline}.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="mt-4 space-y-8">
+              <div>
+                <h3 className="text-lg font-bold text-fg">The problem</h3>
+                <p className="mt-3 leading-relaxed text-soft">{selected.problemStatement}</p>
               </div>
-            </DialogContent>
-          </Dialog>
+              <div>
+                <h3 className="text-lg font-bold text-fg">What I built</h3>
+                <p className="mt-3 leading-relaxed text-soft">{selected.detailedDescription}</p>
+                <p className="mt-3 leading-relaxed text-soft">
+                  <span className="font-semibold text-fg">My part: </span>
+                  {selected.bullets.role}.
+                </p>
+                <p className="mt-3 leading-relaxed text-soft">
+                  <span className="font-semibold text-fg">Built with: </span>
+                  {selected.tech.join(', ')}.
+                </p>
+              </div>
+              <List title="Architecture" items={selected.architectureDetails} />
+              <List title="Features" items={selected.features} />
+              <List title="Hard parts" items={selected.challenges} />
+              <List title="Awards" items={selected.awards} />
+              <div className="flex flex-wrap gap-3">
+                {selected.demo !== '#' && (
+                  <a href={selected.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                    Open live demo
+                  </a>
+                )}
+                <a href={selected.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                  See my code on GitHub
+                </a>
+              </div>
+            </div>
+          </DialogContent>
         )}
-      </AnimatePresence>
-    </div>
+      </Dialog>
+    </>
   );
 };
 
