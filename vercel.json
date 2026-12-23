@@ -1,4 +1,12 @@
 {
+  "redirects": [
+    {
+      "source": "/:path((?!google[^/]*\\.html$).*)",
+      "has": [{ "type": "host", "value": "devanshdattafolio.vercel.app" }],
+      "destination": "https://projects.devanshdatta.in/:path",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]
