@@ -4,7 +4,7 @@ export const categories = [
     isMl: true,
     skills: [
       { name: "DeepFace", proof: "Mood-Based Spotify Player" },
-      { name: "LangChain", proof: "Tatvam LLM Engine" },
+      { name: "Semantic Search", proof: "Multilingual embeddings in Tatvam" },
       { name: "Computer Vision", proof: "Real-time emotion detection" },
       { name: "RAG Pipelines", proof: "Ancient text contextual mapping" }
     ]
@@ -23,9 +23,9 @@ export const categories = [
     name: "System Architecture",
     isMl: false,
     skills: [
-      { name: "AWS", proof: "Serverless deployment (Tatvam)" },
+      { name: "Vercel", proof: "Tatvam deployment" },
       { name: "Microservices", proof: "Torq backend structure" },
-      { name: "Payment Integration", proof: "Razorpay & Stripe" },
+      { name: "Payment Integration", proof: "Razorpay in Torq and Tatvam" },
       { name: "API Design", proof: "Modular system flows" }
     ]
   }

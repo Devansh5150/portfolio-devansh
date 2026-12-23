@@ -84,7 +84,7 @@ const Projects = () => {
                 <div className="mt-12 flex flex-wrap gap-4">
                   {project.demo !== '#' && (
                     <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                      Try the real {name}
+                      Visit {name}
                     </a>
                   )}
                   <button
@@ -153,7 +153,7 @@ const Projects = () => {
               <div className="flex flex-wrap gap-3">
                 {selected.demo !== '#' && (
                   <a href={selected.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                    Open live demo
+                    Visit the site
                   </a>
                 )}
                 <a href={selected.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">

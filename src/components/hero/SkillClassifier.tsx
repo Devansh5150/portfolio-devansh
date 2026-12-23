@@ -13,10 +13,10 @@ const SKILLS: Point[] = [
   { label: 'PostgreSQL', x: -0.8, y: -0.14, target: 0 },
   { label: 'Supabase', x: -0.36, y: 0.08, target: 0 },
   { label: 'Razorpay', x: -0.84, y: -0.62, target: 0 },
-  { label: 'Stripe', x: -0.62, y: -0.86, target: 0 },
+  { label: 'Vercel', x: -0.62, y: -0.86, target: 0 },
   { label: 'FastAPI', x: 0.08, y: -0.2, target: 0 },
   { label: 'RAG', x: 0.66, y: 0.84, target: 1 },
-  { label: 'LangChain', x: -0.04, y: 0.64, target: 1 },
+  { label: 'Embeddings', x: -0.04, y: 0.64, target: 1 },
   { label: 'LLMs', x: 0.74, y: 0.42, target: 1 },
   { label: 'OpenAI API', x: 0.16, y: 0.22, target: 1 },
   { label: 'DeepFace', x: 0.56, y: -0.02, target: 1 },
@@ -196,7 +196,7 @@ const SkillClassifier = () => {
         ref={canvasRef}
         onClick={addPoint}
         role="img"
-        aria-label="A small neural network separating Devansh's web skills, such as React, Next.js and Node.js, from AI and ML skills, such as LangChain, RAG and DeepFace."
+        aria-label="A small neural network separating Devansh's web skills, such as React, Next.js and Node.js, from AI and ML skills, such as embeddings, RAG and DeepFace."
         className="block aspect-square w-full cursor-crosshair border-4 border-fg bg-white shadow-[8px_8px_0_#0a0a0a] sm:aspect-[5/4] lg:aspect-auto lg:h-[min(60vh,560px)]"
       />
       <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">

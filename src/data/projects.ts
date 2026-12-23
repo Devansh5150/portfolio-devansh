@@ -30,39 +30,39 @@ export const primaryProjects: Project[] = [
   {
     title: 'Tatvam - LLM Contextual Mapping Engine',
     status: 'Completed',
-    description: 'LLM-powered platform connecting ancient philosophical texts with modern AI through RAG pipelines, ethical guardrails, and tiered subscription access.',
+    description: 'A reflective companion that answers what is on your mind with a fitting verse, mostly from the Bhagavad Gita, in English, Hindi or Hinglish.',
     bullets: {
       problem: 'Ancient philosophical knowledge is scattered and existing AI lacks cultural sensitivity',
-      role: 'Designed the RAG pipeline, ethical guardrail system, and AWS deployment architecture',
-      impact: 'Novel AI application bridging philosophy and technology · Stripe-based 3-tier access · Serverless AWS deployment'
+      role: 'Designed and built the verse search, the reply pipeline with its safety checks, and the tests that score it',
+      impact: 'Searches 737 passages, including all 701 Gita verses · Passed 135 of 135 automated checks in its latest test run'
     },
-    tech: ['Next.js', 'Python', 'LangChain', 'OpenAI API', 'Supabase', 'Stripe', 'AWS'],
+    tech: ['Next.js', 'TypeScript', 'Python', 'Transformers.js', 'Groq', 'Gemini', 'Supabase', 'Razorpay', 'Vercel'],
     image: '🧘',
     category: 'AI Platform',
     problemStatement: 'Spiritual and philosophical knowledge is scattered across ancient texts, making it inaccessible to modern seekers. Existing AI tools lack the contextual depth and ethical sensitivity needed for such guidance.',
-    detailedDescription: 'Tatvam uses an LLM-based contextual mapping engine to bridge ancient philosophical traditions with modern AI capabilities. It provides personalized, ethically-grounded guidance while respecting cultural sensitivities through carefully designed guardrails.',
-    architectureFlow: 'User Interface (Next.js) → API Gateway → LLM Contextual Engine (LangChain + OpenAI) → Vector DB (Embeddings) → Subscription Layer (Stripe) → Cloud Infrastructure (AWS)',
-    mlSteps: ['LLM Contextual Engine', 'Vector DB'],
-    stat: { value: 'RAG', label: 'over ancient texts' },
+    detailedDescription: 'You write what is on your mind. Tatvam works out what you mean, searches its library by meaning, and replies with a verse only when one fits. It is built to reflect rather than give advice.',
+    architectureFlow: 'Your message (Next.js) → Understanding (Groq) → Verse search (multilingual-e5) → Relevance gate → Reply (gpt-oss-120b on Groq) → Accounts and plans (Supabase + Razorpay)',
+    mlSteps: ['Understanding', 'Verse search', 'Relevance gate', 'Reply'],
+    stat: { value: '135/135', label: 'automated checks passed' },
     architectureDetails: [
-      'LLM Contextual Mapping: LangChain pipeline with custom prompt templates and retrieval-augmented generation (RAG)',
-      'Subscription access control: Stripe-based tiered access (Free, Premium, Scholar) with Supabase RLS policies',
-      'Ethical guardrails: Content filtering layer with sensitivity scoring and cultural respect checks',
-      'Scalable cloud deployment: AWS EC2 + Lambda for burst traffic, CloudFront CDN for static assets'
+      'Understanding: a fast model reads each message for its topic, language and level of distress, with rule-based routing as a backup',
+      'Verse search: the multilingual-e5-small embedding model runs inside the app and compares each message with 737 stored passages',
+      'Relevance gate: a verse is offered only when its match score is high enough',
+      'Replies: gpt-oss-120b on Groq, with other Groq and Gemini models as backups',
+      'Accounts and plans: Supabase with row-level security, and Razorpay subscriptions for the two paid plans'
     ],
     features: [
-      'LLM-based contextual mapping engine with RAG pipeline',
-      'Subscription access control system (Free/Premium/Scholar tiers)',
-      'Ethical guardrails with sensitivity scoring',
-      'Personalized guidance based on user context and history',
-      'Vector database for semantic search across ancient texts',
-      'Scalable cloud deployment on AWS infrastructure'
+      'Replies in English, Hindi and Hinglish',
+      'Sanskrit verse, Hindi meaning and a short reflection in each verse card',
+      'Look up any Gita verse by its number',
+      'Voice input, and verses read aloud',
+      'Messages that suggest a crisis get helpline numbers instead of a generated reply'
     ],
     challenges: [
-      'Building a culturally sensitive LLM pipeline that respects philosophical traditions',
-      'Implementing effective RAG with ancient texts that have multiple interpretations',
-      'Designing subscription tiers with proper access control using Supabase RLS',
-      'Deploying a cost-efficient serverless architecture on AWS for variable traffic'
+      'Understanding Hinglish, where keyword rules kept missing what people meant',
+      'Choosing a verse that fits the situation, and leaving it out when none does',
+      'Keeping replies from slipping into advice or preaching',
+      'Testing quality: 16 scripted conversations run through the real pipeline, with automated checks for citations, language, length and safety'
     ],
     github: 'https://github.com/Devansh5150',
     demo: 'https://tatvambot.vercel.app',
