@@ -9,6 +9,7 @@ interface ContactProps {
 const EMAIL = 'work.devansh.datta@gmail.com';
 
 const profiles = [
+  { title: 'Main website', value: 'devanshdatta.in', link: 'https://www.devanshdatta.in' },
   { title: 'Phone', value: '9871993246', link: 'tel:9871993246' },
   { title: 'LinkedIn', value: 'devansh-datta06', link: 'https://www.linkedin.com/in/devansh-datta06' },
   { title: 'GitHub', value: 'Devansh5150', link: GITHUB_URL },

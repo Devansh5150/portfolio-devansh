@@ -1,5 +1,5 @@
 # ─── Devansh Datta Portfolio — robots.txt ───────────────────────────────────
-# https://devanshdattafolio.vercel.app/robots.txt
+# https://projects.devanshdatta.in/robots.txt
 
 # Allow all well-known crawlers
 User-agent: Googlebot
@@ -35,4 +35,4 @@ Allow: /
 Disallow: /end
 
 # ─── Sitemap ─────────────────────────────────────────────────────────────────
-Sitemap: https://devanshdattafolio.vercel.app/sitemap.xml
+Sitemap: https://projects.devanshdatta.in/sitemap.xml

@@ -33,12 +33,12 @@ const Index = () => {
   const [chaos, setChaos] = useState(false);
 
   useSEO({
-    title: 'Devansh Datta | AI/ML Engineer & Web Developer',
+    title: 'Projects and code by Devansh Datta',
     description:
-      'Portfolio of Devansh Datta — AI/ML engineer, full-stack developer, published author, and startup founder. Tech Lead at SkillSync, CEO of Torq. B.Tech CSE (AIML) at IILM University.',
+      'AI and web projects by Devansh Datta: what each one does, how it was built, and the code. Includes Tatvam, SkillSync, Torq and more.',
     keywords:
       'Devansh Datta, AI Developer, Machine Learning, Full-Stack, LLM, Python, React, SkillSync, Torq, IILM',
-    canonical: 'https://devanshdattafolio.vercel.app/',
+    canonical: 'https://projects.devanshdatta.in/',
   });
 
   useEffect(() => {

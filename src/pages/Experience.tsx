@@ -10,7 +10,7 @@ const Experience = () => {
       'Software Development Experience of Devansh Datta including internship at Haryana State Higher Education Council (HSHEC) building government digital governance platforms.',
     keywords:
       'Devansh Datta work experience, HSHEC, Haryana State Higher Education Council, Software Development Intern, Full-Stack Developer, REST APIs, NEP Excellence Award Portal',
-    canonical: 'https://devanshdattafolio.vercel.app/experience',
+    canonical: 'https://projects.devanshdatta.in/experience',
   });
 
   return (
