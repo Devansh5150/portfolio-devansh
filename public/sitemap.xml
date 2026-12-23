@@ -6,7 +6,7 @@
 
   <!-- ─── Main Portfolio (highest priority) ─── -->
   <url>
-    <loc>https://projects.devanshdatta.in/</loc>
+    <loc>https://seriousone.devanshdatta.in/</loc>
     <lastmod>2026-05-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -14,13 +14,13 @@
 
   <!-- ─── Sub-pages ─── -->
   <url>
-    <loc>https://projects.devanshdatta.in/achievements</loc>
+    <loc>https://seriousone.devanshdatta.in/achievements</loc>
     <lastmod>2026-05-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://projects.devanshdatta.in/world</loc>
+    <loc>https://seriousone.devanshdatta.in/world</loc>
     <lastmod>2026-05-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

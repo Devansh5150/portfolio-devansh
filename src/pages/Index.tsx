@@ -38,7 +38,7 @@ const Index = () => {
       'AI and web projects by Devansh Datta: what each one does, how it was built, and the code. Includes Tatvam, SkillSync, Torq and more.',
     keywords:
       'Devansh Datta, AI Developer, Machine Learning, Full-Stack, LLM, Python, React, SkillSync, Torq, IILM',
-    canonical: 'https://projects.devanshdatta.in/',
+    canonical: 'https://seriousone.devanshdatta.in/',
   });
 
   useEffect(() => {

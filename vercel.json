@@ -3,7 +3,13 @@
     {
       "source": "/:path((?!google[^/]*\\.html$).*)",
       "has": [{ "type": "host", "value": "devanshdattafolio.vercel.app" }],
-      "destination": "https://projects.devanshdatta.in/:path",
+      "destination": "https://seriousone.devanshdatta.in/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!google[^/]*\\.html$).*)",
+      "has": [{ "type": "host", "value": "projects.devanshdatta.in" }],
+      "destination": "https://seriousone.devanshdatta.in/:path",
       "permanent": true
     }
   ],

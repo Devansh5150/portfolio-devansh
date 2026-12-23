@@ -1,5 +1,5 @@
 # ─── Devansh Datta Portfolio — robots.txt ───────────────────────────────────
-# https://projects.devanshdatta.in/robots.txt
+# https://seriousone.devanshdatta.in/robots.txt
 
 # Allow all well-known crawlers
 User-agent: Googlebot
@@ -35,4 +35,4 @@ Allow: /
 Disallow: /end
 
 # ─── Sitemap ─────────────────────────────────────────────────────────────────
-Sitemap: https://projects.devanshdatta.in/sitemap.xml
+Sitemap: https://seriousone.devanshdatta.in/sitemap.xml
